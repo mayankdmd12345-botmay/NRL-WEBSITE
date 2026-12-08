@@ -19,48 +19,48 @@ import { useData } from "@/context/DataContext";
 import { siteImages } from "@/data/siteImages";
 import ArenaStrategyBoard from "@/components/nrl/ArenaStrategyBoard";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
+import ScrollReveal from "@/components/common/ScrollReveal";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
 
 export default function NRL2026Page() {
-  const { siteSettings } = useData();
+  useData();
 
   return (
     <div className="min-h-screen bg-transparent py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#168CFF]/15 text-[#168CFF] border border-[#168CFF]/30">
-              LEAGUE OVERVIEW
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              NRL 2026 â€” HYPERDRIVE
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            NRL 2026: <span className="text-[#168CFF]">HYPERDRIVE</span>
-          </h1>
-          <p className="mt-2 text-base text-[#E91E79] font-tech tracking-wider font-semibold">
-            National Robotics League Season Briefing & Team Strategy
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            The National Robotics League (NRL) 2026 HYPERDRIVE challenged high-school engineering squads across India to construct fast, agile, and autonomous robotic systems capable of navigating high-speed arena tasks.
-          </p>
-        </div>
+        <PageHeroBanner
+          badge="LEAGUE OVERVIEW"
+          telemetryTag="NRL 2026 — HYPERDRIVE"
+          titlePrefix="NRL 2026:"
+          titleHighlight="HYPERDRIVE"
+          subtitle="National Robotics League Season Briefing & Team Strategy"
+          description="The National Robotics League (NRL) 2026 HYPERDRIVE challenged high-school engineering squads across India to construct fast, agile, and autonomous robotic systems capable of navigating high-speed arena tasks."
+          accent="blue"
+          metrics={[
+            { label: "Autonomous Window", value: 15, suffix: "s", accent: "blue" },
+            { label: "RF Link Latency", value: 15, prefix: "<", suffix: " ms", accent: "emerald" },
+            { label: "Drive Wheels", value: 4, suffix: "WD", accent: "violet" },
+            { label: "Trophies Won", value: 2, suffix: "×", accent: "magenta" },
+          ]}
+        />
 
         {/* COMPLIANCE & INDEPENDENCE NOTICE */}
-        <div className="bg-[#101827] border border-[#273449] rounded-lg p-4 flex items-start gap-3 text-xs text-[#B8C1D1]">
-          <AlertCircle className="w-5 h-5 text-[#168CFF] flex-shrink-0 mt-0.5" />
-          <div>
-            <strong className="text-white block mb-0.5">Official Disclaimer:</strong>
-            This page presents TEAM 11 CM SHRI&apos;s independent engineering analysis, preparation, and match participation. This website represents our own team and is neither published by nor officially affiliated with the National Robotics League organization.
+        <ScrollReveal animation="fade-up" duration={480}>
+          <div className="bg-[#101827] border border-[#273449] rounded-xl p-4 flex items-start gap-3 text-xs text-[#B8C1D1]">
+            <AlertCircle className="w-5 h-5 text-[#168CFF] flex-shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-white block mb-0.5">Official Disclaimer:</strong>
+              This page presents TEAM 11 CM SHRI&apos;s independent engineering analysis, preparation, and match participation. This website represents our own team and is neither published by nor officially affiliated with the National Robotics League organization.
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* OUR PREPARATION & STRATEGY */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <GlowingEdgeCard className="rounded-lg h-full" innerClassName="p-6 sm:p-8 space-y-4">
+          <ScrollReveal animation="flip-up" delay={40} duration={520} className="h-full">
+            <GlowingEdgeCard className="rounded-xl h-full" innerClassName="p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2">
               <Target className="w-5 h-5 text-[#E91E79]" />
               <h3 className="font-heading font-black text-xl text-white uppercase tracking-tight">
@@ -84,9 +84,11 @@ export default function NRL2026Page() {
                 <span><strong>Rapid Pit Turnaround:</strong> Modular battery and motor connections allow complete electrical servicing in under 3 minutes.</span>
               </li>
             </ul>
-          </GlowingEdgeCard>
+            </GlowingEdgeCard>
+          </ScrollReveal>
 
-          <GlowingEdgeCard className="rounded-lg h-full" innerClassName="p-6 sm:p-8 space-y-4">
+          <ScrollReveal animation="flip-up" delay={120} duration={520} className="h-full">
+            <GlowingEdgeCard className="rounded-xl h-full" innerClassName="p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2">
               <Zap className="w-5 h-5 text-[#168CFF]" />
               <h3 className="font-heading font-black text-xl text-white uppercase tracking-tight">
@@ -106,45 +108,51 @@ export default function NRL2026Page() {
                 <span className="text-sm font-bold text-[#168CFF] block mt-0.5">&lt; 15 ms RF link</span>
               </div>
             </div>
-          </GlowingEdgeCard>
+            </GlowingEdgeCard>
+          </ScrollReveal>
         </div>
 
         {/* INTERACTIVE ARENA STRATEGY BOARD */}
-        <ArenaStrategyBoard />
+        <ScrollReveal animation="fade-up" duration={520}>
+          <ArenaStrategyBoard />
+        </ScrollReveal>
 
         {/* ARENA VISUALS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="relative w-full h-80 rounded-lg overflow-hidden border border-[#273449]">
-            <Image
-              src={siteImages.branding.bannerFabric}
-              alt="TEAM 11 CM SHRI Banner in NRL 2026 Arena"
-              fill
-              sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-60" />
-            <span className="absolute bottom-3 left-3 text-xs bg-[#080D19]/80 px-2.5 py-1 rounded text-white font-tech border border-[#273449]">
-              TEAM 11 CM SHRI â€¢ Arena Pit Banner
-            </span>
-          </div>
+        <ScrollReveal animation="fade-up" delay={80} duration={520}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div className="relative w-full h-80 rounded-xl overflow-hidden border border-[#273449] group">
+              <Image
+                src={siteImages.branding.bannerFabric}
+                alt="TEAM 11 CM SHRI Banner in NRL 2026 Arena"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-60" />
+              <span className="absolute bottom-3 left-3 text-xs bg-[#080D19]/80 px-2.5 py-1 rounded text-white font-tech border border-[#273449]">
+                TEAM 11 CM SHRI • Arena Pit Banner
+              </span>
+            </div>
 
-          <div className="relative w-full h-80 rounded-lg overflow-hidden border border-[#273449]">
-            <Image
-              src={siteImages.awards.ceremonyStage}
-              alt="Championship Presentation on Stage"
-              fill
-              sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-60" />
-            <span className="absolute bottom-3 left-3 text-xs bg-[#080D19]/80 px-2.5 py-1 rounded text-white font-tech border border-[#273449]">
-              Delhi Regional Championship Ceremony
-            </span>
+            <div className="relative w-full h-80 rounded-xl overflow-hidden border border-[#273449] group">
+              <Image
+                src={siteImages.awards.ceremonyStage}
+                alt="Championship Presentation on Stage"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-60" />
+              <span className="absolute bottom-3 left-3 text-xs bg-[#080D19]/80 px-2.5 py-1 rounded text-white font-tech border border-[#273449]">
+                Delhi Regional Championship Ceremony
+              </span>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* VERIFIED RESOURCES */}
-        <section>
+        <ScrollReveal animation="fade-up" delay={80} duration={520}>
+          <section>
           <GlowingEdgeCard className="rounded-lg" innerClassName="p-6 sm:p-8 space-y-4">
           <h3 className="font-heading font-black text-xl text-white uppercase tracking-tight flex items-center gap-2">
             <FileText className="w-5 h-5 text-[#E91E79]" />
@@ -189,8 +197,9 @@ export default function NRL2026Page() {
               <ExternalLink className="w-4 h-4 text-[#7E8B9F] group-hover:text-white transition-colors" />
             </Link>
           </div>
-          </GlowingEdgeCard>
-        </section>
+            </GlowingEdgeCard>
+          </section>
+        </ScrollReveal>
 
       </div>
     </div>

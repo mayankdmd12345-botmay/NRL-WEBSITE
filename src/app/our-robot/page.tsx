@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -21,7 +21,9 @@ import Lightbox from "@/components/common/Lightbox";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import { siteImages } from "@/data/siteImages";
 import InteractiveRobotSuite from "@/components/robot/InteractiveRobotSuite";
+import RobotPerformanceBenchmarks from "@/components/robot/RobotPerformanceBenchmarks";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
 
 export default function OurRobotPage() {
   const { robot } = useData();
@@ -61,29 +63,24 @@ export default function OurRobotPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#168CFF]/15 text-[#168CFF] border border-[#168CFF]/30">
-              OFFICIAL ARENA ROBOT
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              NRL 2026 â€” HYPERDRIVE
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            OUR ROBOT: <span className="text-[#168CFF]">{robot.name}</span>
-          </h1>
-          <p className="mt-2 text-base text-[#E91E79] font-tech tracking-wider font-semibold">
-            {robot.season} â€¢ {robot.category}
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            Engineered from the ground up for high agility, low center of gravity, and autonomous precision. Tested extensively across rigorous field trials to compete in the National Robotics League 2026 HYPERDRIVE arena.
-          </p>
-        </div>
+        <PageHeroBanner
+          badge="OFFICIAL ARENA ROBOT"
+          telemetryTag={`NRL 2026 — HYPERDRIVE • ${robot.name}`}
+          titlePrefix="OUR ROBOT:"
+          titleHighlight={robot.name}
+          subtitle={`${robot.season} • ${robot.category}`}
+          description="Engineered from the ground up for high agility, low center of gravity, and autonomous precision. Tested extensively across rigorous field trials to compete in the National Robotics League 2026 HYPERDRIVE arena."
+          accent="blue"
+          metrics={[
+            { label: "CAD Assembly Parts", value: 1821, accent: "blue" },
+            { label: "Peak Motor Speed", value: 450, suffix: " RPM", accent: "magenta" },
+            { label: "PID Control Loop", value: 200, suffix: " Hz", accent: "violet" },
+            { label: "RF Link Latency", value: 10, prefix: "<", suffix: " ms", accent: "emerald" },
+          ]}
+        />
 
         {/* INTERACTIVE ROBOT ILLUSTRATION SUITE */}
-        <ScrollReveal animation="fade-up" duration={500}>
+        <ScrollReveal animation="fade-up" duration={520}>
           <section className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <Box className="w-5 h-5 text-[#168CFF]" />
@@ -91,7 +88,7 @@ export default function OurRobotPage() {
                 Interactive Robot Explorer
               </h2>
               <span className="text-[10px] font-mono text-[#168CFF] bg-[#168CFF]/10 px-2 py-0.5 rounded border border-[#168CFF]/30">
-                CAD Outlining Â· Wiring Â· 4WD Sim Â· Arena Path
+                CAD Outlining · Wiring · 4WD Sim · Arena Path
               </span>
             </div>
             <InteractiveRobotSuite />
@@ -118,7 +115,7 @@ export default function OurRobotPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white bg-[#080D19]/90 p-2.5 rounded border border-[#273449]">
-                <span className="font-heading font-bold">{robot.name} â€” Real Competition Photo</span>
+                <span className="font-heading font-bold">{robot.name} — Real Competition Photo</span>
                 <span className="text-[#168CFF] font-tech uppercase font-bold text-[11px]">Click to Expand</span>
               </div>
             </div>
@@ -195,7 +192,7 @@ export default function OurRobotPage() {
         </ScrollReveal>
 
         {/* SUBSYSTEM BREAKDOWNS */}
-        <ScrollReveal animation="fade-up" delay={150} duration={600}>
+        <ScrollReveal animation="fade-up" delay={100} duration={540}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Mechanical */}
           <GlowingEdgeCard className="rounded-lg h-full" innerClassName="p-6 space-y-3">
@@ -244,8 +241,13 @@ export default function OurRobotPage() {
         </div>
         </ScrollReveal>
 
+        {/* INTERACTIVE TELEMETRY & PERFORMANCE PROFILES */}
+        <ScrollReveal animation="flip-up" delay={80} duration={540}>
+          <RobotPerformanceBenchmarks />
+        </ScrollReveal>
+
         {/* ROBOT PHOTO GALLERY */}
-        <ScrollReveal animation="fade-up" delay={100} duration={600}>
+        <ScrollReveal animation="fade-up" delay={100} duration={540}>
         <section className="space-y-6">
           <SectionHeader
             title="Robot Visual Gallery"
@@ -255,25 +257,32 @@ export default function OurRobotPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {robotGallery.map((item, index) => (
-              <div
+              <ScrollReveal
                 key={index}
-                className="group bg-[#101827] border border-[#273449] hover:border-[#168CFF] rounded-lg overflow-hidden cursor-pointer transition-smooth shadow"
-                onClick={() => openLightbox(index)}
+                animation="zoom-in"
+                delay={index * 70}
+                duration={480}
+                className="h-full"
               >
-                <div className="relative w-full h-48 bg-[#080D19]">
-                  <Image
-                    src={item.url}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 300px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                <div
+                  className="group bg-[#101827] border border-[#273449] hover:border-[#168CFF] rounded-xl overflow-hidden cursor-pointer transition-smooth shadow h-full flex flex-col"
+                  onClick={() => openLightbox(index)}
+                >
+                  <div className="relative w-full h-48 bg-[#080D19]">
+                    <Image
+                      src={item.url}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 300px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-3.5">
+                    <h4 className="font-heading font-bold text-xs text-white truncate">{item.title}</h4>
+                    <p className="text-[11px] text-[#7E8B9F] line-clamp-1 mt-0.5">{item.caption}</p>
+                  </div>
                 </div>
-                <div className="p-3.5">
-                  <h4 className="font-heading font-bold text-xs text-white truncate">{item.title}</h4>
-                  <p className="text-[11px] text-[#7E8B9F] line-clamp-1 mt-0.5">{item.caption}</p>
-                </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </section>

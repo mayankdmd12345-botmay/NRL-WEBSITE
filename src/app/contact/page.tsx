@@ -19,6 +19,7 @@ import { useData } from "@/context/DataContext";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import SignalRadarIllustration from "@/components/contact/SignalRadarIllustration";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
 
 export default function ContactPage() {
   const { siteSettings, addContactSubmission } = useData();
@@ -115,41 +116,38 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#168CFF]/15 text-[#168CFF] border border-[#168CFF]/30">
-              GET IN TOUCH
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              TEAM 11 CM SHRI â€¢ ROHINI, DELHI
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            CONTACT <span className="text-[#168CFF]">OUR TEAM</span>
-          </h1>
-          <p className="mt-2 text-base text-[#E91E79] font-tech tracking-wider font-semibold">
-            Inquiries, Collaboration, Mentorship & League Questions
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            Have questions about our robot design, wave energy engineering research, or team outreach? Reach out to our student leaders and mentors below.
-          </p>
-        </div>
+        <PageHeroBanner
+          badge="GET IN TOUCH"
+          telemetryTag="TEAM 11 CM SHRI • ROHINI, DELHI"
+          titlePrefix="CONTACT"
+          titleHighlight="OUR TEAM"
+          subtitle="Inquiries, Collaboration, Mentorship & League Questions"
+          description="Have questions about our robot design, wave energy engineering research, or team outreach? Reach out to our student leaders and mentors below."
+          accent="blue"
+          metrics={[
+            { label: "Response Window", value: 48, suffix: " hrs", accent: "blue" },
+            { label: "Team Engineers", value: 10, accent: "magenta" },
+            { label: "Official Team ID", value: 297, prefix: "#", accent: "violet" },
+            { label: "Outreach Reach", value: 530, suffix: "+", accent: "emerald" },
+          ]}
+        />
 
         {/* GMAIL DELIVERY INFO BANNER */}
-        <div className="bg-[#101827]/85 border border-[#273449] rounded-lg p-4 flex items-start gap-3 text-xs text-[#B8C1D1]">
-          <Mail className="w-5 h-5 text-[#168CFF] flex-shrink-0 mt-0.5" />
-          <div>
-            <strong className="text-white block mb-0.5">Direct Gmail Inquiry System:</strong>
-            <span>
-              Inquiries submitted here are routed directly to{" "}
-              <a href="mailto:team11cmshri@gmail.com" className="text-[#168CFF] font-mono underline">
-                team11cmshri@gmail.com
-              </a>{" "}
-              via our Gmail delivery service, with a one-click Gmail Compose option included.
-            </span>
+        <ScrollReveal animation="fade-up" duration={480}>
+          <div className="bg-[#101827]/85 border border-[#273449] rounded-xl p-4 flex items-start gap-3 text-xs text-[#B8C1D1]">
+            <Mail className="w-5 h-5 text-[#168CFF] flex-shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-white block mb-0.5">Direct Gmail Inquiry System:</strong>
+              <span>
+                Inquiries submitted here are routed directly to{" "}
+                <a href="mailto:team11cmshri@gmail.com" className="text-[#168CFF] font-mono underline">
+                  team11cmshri@gmail.com
+                </a>{" "}
+                via our Gmail delivery service, with a one-click Gmail Compose option included.
+              </span>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* CONTACT GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

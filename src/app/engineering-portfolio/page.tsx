@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -19,18 +19,53 @@ import {
   ArrowRight,
   ExternalLink,
   Eye,
+  Copy,
+  Check,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { useData } from "@/context/DataContext";
 import SectionHeader from "@/components/common/SectionHeader";
 import Lightbox from "@/components/common/Lightbox";
 import PDFViewerModal from "@/components/common/PDFViewerModal";
+import ScrollReveal from "@/components/common/ScrollReveal";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
 import { siteImages } from "@/data/siteImages";
 import WaveGeneratorIllustration from "@/components/engineering/WaveGeneratorIllustration";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
 
+const FIRMWARE_CODE = `// NRL 2026 Autonomous Routine
+void executeAutonomousCycle() {
+  int distance = readUltrasonic();
+  
+  if (distance < OBSTACLE_THRESHOLD_CM) {
+    // Avoid obstacle via pivot maneuver
+    setMotorSpeeds(-TURN_SPEED, TURN_SPEED);
+    delay(PIVOT_DURATION_MS);
+  } else {
+    // Forward drive with PID line tracking
+    int error = readLineSensors();
+    int correction = computePID(error);
+    setMotorSpeeds(
+      BASE_SPEED - correction,
+      BASE_SPEED + correction
+    );
+  }
+}`;
+
 export default function EngineeringPortfolioPage() {
-  const { robot, projects } = useData();
+  const { robot } = useData();
   const [activeTab, setActiveTab] = useState<"overview" | "changemaker" | "mechanical" | "electronics" | "software" | "testing">("overview");
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyFirmware = async () => {
+    try {
+      await navigator.clipboard.writeText(FIRMWARE_CODE);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   // State machine simulator for Changemaker Project
   const [simWaveDistance, setSimWaveDistance] = useState<number>(120);
@@ -72,31 +107,26 @@ export default function EngineeringPortfolioPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-10">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#168CFF]/15 text-[#168CFF] border border-[#168CFF]/30">
-              PORTFOLIO 02
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              SYSTEMS ARCHITECTURE & VERIFICATION
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            OUR ENGINEERING <span className="text-[#168CFF]">PORTFOLIO</span>
-          </h1>
-          <p className="mt-2 text-base sm:text-lg text-[#E91E79] font-tech tracking-wider font-semibold">
-            Designed. Built. Programmed. Tested.
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            A comprehensive technical breakdown of our robotics systems: mechanical chassis design, power distribution, sensor integration, deterministic firmware state machines, and our award-winning ocean wave energy research.
-          </p>
-
+        <PageHeroBanner
+          badge="PORTFOLIO 02"
+          telemetryTag="SYSTEMS ARCHITECTURE & VERIFICATION"
+          titlePrefix="OUR ENGINEERING"
+          titleHighlight="PORTFOLIO"
+          subtitle="Designed. Built. Programmed. Tested."
+          description="A comprehensive technical breakdown of our robotics systems: mechanical chassis design, power distribution, sensor integration, deterministic firmware state machines, and our award-winning ocean wave energy research."
+          accent="blue"
+          metrics={[
+            { label: "Engineering Dossier", value: 24, suffix: " Pages", accent: "blue" },
+            { label: "Changemaker Report", value: 14, suffix: " Pages", accent: "magenta" },
+            { label: "Autonomous Loop", value: 100, suffix: " Hz", accent: "violet" },
+            { label: "Wave Protection Modes", value: 3, accent: "emerald" },
+          ]}
+        >
           {/* PDF Portfolio Buttons (Engineering + Changemaker) */}
-          <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => openPdfModal("engineering")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#168CFF] hover:bg-[#0F76DF] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors shadow focus:outline-none focus:ring-2 focus:ring-[#168CFF]"
+              className="btn-specular inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#168CFF] hover:bg-[#0F76DF] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors shadow focus:outline-none focus:ring-2 focus:ring-[#168CFF]"
             >
               <Eye className="w-4 h-4" />
               View Engineering Portfolio PDF (24p)
@@ -111,7 +141,7 @@ export default function EngineeringPortfolioPage() {
             </a>
             <button
               onClick={() => openPdfModal("changemaker")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E91E79] hover:bg-[#D8156B] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors shadow focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
+              className="btn-specular inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E91E79] hover:bg-[#D8156B] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors shadow focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
             >
               <Eye className="w-4 h-4" />
               View Changemaker Portfolio PDF (14p)
@@ -125,39 +155,47 @@ export default function EngineeringPortfolioPage() {
               Download Changemaker PDF
             </a>
           </div>
+        </PageHeroBanner>
 
-          {/* Quick Subsystem Nav Tabs */}
-          <div className="flex flex-wrap items-center gap-2 mt-8 pt-4 border-t border-[#273449]/70">
-            {[
-              { id: "overview", label: "Robot Overview", icon: Cpu },
-              { id: "changemaker", label: "Changemaker Wave Generator", icon: Sparkles },
-              { id: "mechanical", label: "Mechanical & Chassis", icon: Wrench },
-              { id: "electronics", label: "Electronics & Sensors", icon: Activity },
-              { id: "software", label: "Software & Autonomous", icon: Code2 },
-              { id: "testing", label: "Testing & Documentation", icon: FileText },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded text-xs font-heading font-bold uppercase tracking-wider transition-colors border ${
-                    isActive
-                      ? "bg-[#168CFF] text-white border-[#168CFF]"
-                      : "bg-[#101827] text-[#B8C1D1] border-[#273449] hover:border-white hover:text-white"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Quick Subsystem Nav Tabs with Sliding Indicator */}
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#273449]/70 pb-4">
+          {[
+            { id: "overview", label: "Robot Overview", icon: Cpu },
+            { id: "changemaker", label: "Changemaker Wave Generator", icon: Sparkles },
+            { id: "mechanical", label: "Mechanical & Chassis", icon: Wrench },
+            { id: "electronics", label: "Electronics & Sensors", icon: Activity },
+            { id: "software", label: "Software & Autonomous", icon: Code2 },
+            { id: "testing", label: "Testing & Documentation", icon: FileText },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                className={`relative flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-heading font-bold uppercase tracking-wider transition-colors border ${
+                  isActive
+                    ? "text-white border-transparent"
+                    : "bg-[#101827] text-[#B8C1D1] border-[#273449] hover:border-white hover:text-white"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="eng-active-tab"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#168CFF] to-[#8B5CF6]"
+                  />
+                )}
+                <Icon className="w-3.5 h-3.5 relative z-10" />
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* TAB 1: ROBOT OVERVIEW */}
         {(activeTab === "overview" || activeTab === "mechanical") && (
+          <ScrollReveal animation="fade-up" duration={520}>
           <section className="space-y-8">
             <SectionHeader
               title="HyperDrive-V1 Robot Architecture"
@@ -185,7 +223,7 @@ export default function EngineeringPortfolioPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-50" />
                   <span className="absolute bottom-3 left-3 bg-[#080D19]/80 border border-[#273449] px-2.5 py-1 rounded text-xs font-tech text-white">
-                    HyperDrive-V1 â€¢ Click to Zoom
+                    HyperDrive-V1 • Click to Zoom
                   </span>
                 </div>
 
@@ -262,11 +300,13 @@ export default function EngineeringPortfolioPage() {
               </div>
             </div>
           </section>
+          </ScrollReveal>
         )}
 
         {/* TAB 2: CHANGEMAKER PROJECT */}
         {(activeTab === "overview" || activeTab === "changemaker") && (
-          <section className="bg-[#101827] border border-[#273449] rounded-lg p-6 sm:p-8 space-y-8">
+          <ScrollReveal animation="fade-up" duration={520}>
+          <section className="bg-[#101827] border border-[#273449] rounded-xl p-6 sm:p-8 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#273449] pb-6">
               <div>
                 <div className="flex items-center gap-2 mb-2">
@@ -321,7 +361,7 @@ export default function EngineeringPortfolioPage() {
                   2. Storm Mode (Submersion)
                 </div>
                 <p className="text-xs text-[#B8C1D1] leading-relaxed">
-                  Triggered when wave clearance is &lt; 100cm or turbulence &gt; 700. Servo dives 90Â° to submerge unit beneath turbulent wave energy. Generator stops.
+                  Triggered when wave clearance is &lt; 100cm or turbulence &gt; 700. Servo dives 90° to submerge unit beneath turbulent wave energy. Generator stops.
                 </p>
               </GlowingEdgeCard>
 
@@ -331,7 +371,7 @@ export default function EngineeringPortfolioPage() {
                   3. Autonomous Recovery
                 </div>
                 <p className="text-xs text-[#B8C1D1] leading-relaxed">
-                  When sea parameters return to safe levels, the system enters recovery for 4 continuous seconds (servo 45Â°) before smoothly surfacing back to Normal mode.
+                  When sea parameters return to safe levels, the system enters recovery for 4 continuous seconds (servo 45°) before smoothly surfacing back to Normal mode.
                 </p>
               </GlowingEdgeCard>
             </div>
@@ -427,7 +467,7 @@ export default function EngineeringPortfolioPage() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[#7E8B9F]">Ballast Servo:</span>
-                  <span className="font-mono text-white font-bold">{isStormCondition ? "90Â° (Dived)" : "0Â° (Surface)"}</span>
+                  <span className="font-mono text-white font-bold">{isStormCondition ? "90° (Dived)" : "0° (Surface)"}</span>
                 </div>
               </div>
             </div>
@@ -451,8 +491,8 @@ export default function EngineeringPortfolioPage() {
                     {[
                       ["U1", "Arduino Uno R3", "1", "Microcontroller executing 3-mode state machine"],
                       ["DIST1", "HC-SR04 Ultrasonic Distance Sensor", "1", "Measures wave crest clearance (<100 cm threshold)"],
-                      ["Rpot1", "250 kÎ© Potentiometer", "1", "Turbulence and surge motion proxy (>700 threshold)"],
-                      ["SERVO1", "Positional Micro Servo", "1", "Rotates active ballast chamber (0Â° float / 90Â° dive)"],
+                      ["Rpot1", "250 kΩ Potentiometer", "1", "Turbulence and surge motion proxy (>700 threshold)"],
+                      ["SERVO1", "Positional Micro Servo", "1", "Rotates active ballast chamber (0° float / 90° dive)"],
                       ["M1", "DC Motor Generator Simulation", "1", "Runs at PWM 180 during normal wave generation"],
                       ["U2", "16x2 I2C LiquidCrystal Display", "1", "Real-time operational telemetry (Mode, W cm, T val)"],
                     ].map(([ref, name, qty, purpose]) => (
@@ -484,10 +524,12 @@ export default function EngineeringPortfolioPage() {
               </div>
             </div>
           </section>
+          </ScrollReveal>
         )}
 
         {/* TAB 3: SOFTWARE & AUTONOMOUS NAVIGATION */}
         {(activeTab === "overview" || activeTab === "software") && (
+          <ScrollReveal animation="fade-up" duration={520}>
           <section className="space-y-6">
             <SectionHeader
               title="Programming & Autonomous Navigation"
@@ -523,40 +565,44 @@ export default function EngineeringPortfolioPage() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="bg-[#080D19] border border-[#273449] rounded-lg overflow-hidden font-mono text-xs">
+                <div className="bg-[#080D19] border border-[#273449] rounded-xl overflow-hidden font-mono text-xs">
                   <div className="bg-[#101827] px-4 py-2.5 border-b border-[#273449] flex items-center justify-between text-[#7E8B9F]">
                     <span>Arduino C++ / Firmware Core</span>
-                    <span className="text-[10px] text-[#168CFF]">Compiled & Verified</span>
+                    <div className="flex items-center gap-3">
+                      <span className="text-[10px] text-[#168CFF]">Compiled &amp; Verified</span>
+                      <button
+                        type="button"
+                        onClick={handleCopyFirmware}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#080D19] border border-[#273449] hover:border-[#168CFF] text-[10px] text-white transition-colors"
+                      >
+                        {copiedCode ? (
+                          <>
+                            <Check className="w-3 h-3 text-emerald-400" />
+                            <span className="text-emerald-400">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                   <pre className="p-4 text-xs text-[#B8C1D1] overflow-x-auto leading-relaxed max-h-[380px]">
-{`// NRL 2026 Autonomous Routine
-void executeAutonomousCycle() {
-  int distance = readUltrasonic();
-  
-  if (distance < OBSTACLE_THRESHOLD_CM) {
-    // Avoid obstacle via pivot maneuver
-    setMotorSpeeds(-TURN_SPEED, TURN_SPEED);
-    delay(PIVOT_DURATION_MS);
-  } else {
-    // Forward drive with PID line tracking
-    int error = readLineSensors();
-    int correction = computePID(error);
-    setMotorSpeeds(
-      BASE_SPEED - correction,
-      BASE_SPEED + correction
-    );
-  }
-}`}
+                    {FIRMWARE_CODE}
                   </pre>
                 </div>
               </div>
             </div>
           </section>
+          </ScrollReveal>
         )}
 
         {/* TAB 4: TESTING, CAD & DOCUMENTATION */}
         {(activeTab === "overview" || activeTab === "testing") && (
-          <section className="bg-[#101827] border border-[#273449] rounded-lg p-6 sm:p-8 space-y-6">
+          <ScrollReveal animation="fade-up" duration={520}>
+          <section className="bg-[#101827] border border-[#273449] rounded-xl p-6 sm:p-8 space-y-6">
             <SectionHeader
               title="Development Timeline & Technical Documentation"
               subtitle="Verified engineering stages, CAD files, and test protocols."
@@ -565,16 +611,24 @@ void executeAutonomousCycle() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {robot.developmentStages.map((stage, idx) => (
-                <div key={idx} className="bg-[#080D19] p-5 rounded border border-[#273449] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-[#168CFF] font-bold">{stage.stage}</span>
-                    <span className="text-[10px] font-tech text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800">
-                      {stage.status}
-                    </span>
+                <ScrollReveal
+                  key={idx}
+                  animation="flip-up"
+                  delay={idx * 75}
+                  duration={480}
+                  className="h-full"
+                >
+                  <div className="bg-[#080D19] p-5 rounded-xl border border-[#273449] hover:border-[#168CFF]/60 transition-colors space-y-2 h-full">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono text-[#168CFF] font-bold">{stage.stage}</span>
+                      <span className="text-[10px] font-tech text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800">
+                        {stage.status}
+                      </span>
+                    </div>
+                    <h4 className="font-heading font-bold text-sm text-white">{stage.title}</h4>
+                    <p className="text-xs text-[#B8C1D1] leading-relaxed">{stage.description}</p>
                   </div>
-                  <h4 className="font-heading font-bold text-sm text-white">{stage.title}</h4>
-                  <p className="text-xs text-[#B8C1D1] leading-relaxed">{stage.description}</p>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
@@ -600,6 +654,7 @@ void executeAutonomousCycle() {
               </div>
             </div>
           </section>
+          </ScrollReveal>
         )}
 
       </div>
@@ -625,8 +680,8 @@ void executeAutonomousCycle() {
         }
         title={
           activePdf === "engineering"
-            ? "Engineering Portfolio (24 Pages) â€” TEAM 11 CM SHRI"
-            : "Changemaker Portfolio (14 Pages) â€” TEAM 11 CM SHRI"
+            ? "Engineering Portfolio (24 Pages) — TEAM 11 CM SHRI"
+            : "Changemaker Portfolio (14 Pages) — TEAM 11 CM SHRI"
         }
         downloadFilename={
           activePdf === "engineering"

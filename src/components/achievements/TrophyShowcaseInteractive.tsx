@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Cpu, Waves, CheckCircle2, Sparkles } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import SpatialCard from "@/components/common/SpatialCard";
 import { siteImages } from "@/data/siteImages";
 
@@ -53,6 +54,7 @@ const AWARDS_DATA = [
 
 export default function TrophyShowcaseInteractive() {
   const [selectedId, setSelectedId] = useState<string>("autonomous");
+  const prefersReducedMotion = useReducedMotion();
   const active = AWARDS_DATA.find((a) => a.id === selectedId) || AWARDS_DATA[0];
   const Icon = active.icon;
 
@@ -90,7 +92,15 @@ export default function TrophyShowcaseInteractive() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active.id}
+          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
         {/* Left 5 cols: Real Trophy Photo */}
         <div className="lg:col-span-5 bg-[#080D19]/85 border border-white/10 rounded-xl overflow-hidden relative h-72 sm:h-80 group">
           <Image
@@ -138,16 +148,19 @@ export default function TrophyShowcaseInteractive() {
 
           {/* Animated Rubric Bars */}
           <div className="space-y-3 pt-1">
-            {active.metrics.map((m) => (
+            {active.metrics.map((m, idx) => (
               <div key={m.label} className="space-y-1">
                 <div className="flex justify-between text-xs font-mono">
                   <span className="text-[#B8C1D1]">{m.label}</span>
-                  <span className="text-white font-bold">{m.value}%</span>
+                  <span className="text-white font-bold tabular-nums">{m.value}%</span>
                 </div>
                 <div className="w-full h-2 bg-[#080D19] rounded-full overflow-hidden border border-white/10">
-                  <div
-                    className="h-full rounded-full transition-all duration-500"
-                    style={{ width: `${m.value}%`, backgroundColor: active.accent }}
+                  <motion.div
+                    initial={prefersReducedMotion ? { width: `${m.value}%` } : { width: 0 }}
+                    animate={{ width: `${m.value}%` }}
+                    transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="h-full rounded-full"
+                    style={{ backgroundColor: active.accent }}
                   />
                 </div>
               </div>
@@ -167,7 +180,8 @@ export default function TrophyShowcaseInteractive() {
             ))}
           </div>
         </div>
-      </div>
+        </motion.div>
+      </AnimatePresence>
     </SpatialCard>
   );
 }

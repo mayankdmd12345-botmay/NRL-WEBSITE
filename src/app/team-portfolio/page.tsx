@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -23,9 +23,12 @@ import Lightbox from "@/components/common/Lightbox";
 import PDFViewerModal from "@/components/common/PDFViewerModal";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import TeamOrbitIllustration from "@/components/team/TeamOrbitIllustration";
+import SubteamSynergyExplorer from "@/components/team/SubteamSynergyExplorer";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
 import CinematicTeamShowcase from "@/components/team/CinematicTeamShowcase";
 import ScrollJourneyTimeline from "@/components/team/ScrollJourneyTimeline";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
+import AnimatedCounter from "@/components/common/AnimatedCounter";
 import { siteImages } from "@/data/siteImages";
 
 export default function TeamPortfolioPage() {
@@ -65,12 +68,12 @@ export default function TeamPortfolioPage() {
     {
       url: siteImages.awards.trophyAutonomous,
       title: "Autonomous Navigation Champions Trophy",
-      caption: "Real trophy for Autonomous Navigation Champions â€” NRL 2026 HYPERDRIVE.",
+      caption: "Real trophy for Autonomous Navigation Champions — NRL 2026 HYPERDRIVE.",
     },
     {
       url: siteImages.awards.trophyChangemaker,
       title: "The Changemakers Award Trophy",
-      caption: "Real trophy for The Changemakers Award â€” NRL 2026 HYPERDRIVE.",
+      caption: "Real trophy for The Changemakers Award — NRL 2026 HYPERDRIVE.",
     },
   ];
 
@@ -100,32 +103,26 @@ export default function TeamPortfolioPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24 relative z-10">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-10">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#E91E79]/15 text-[#E91E79] border border-[#E91E79]/30">
-              PORTFOLIO 01
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              TEAM NO. {siteSettings.teamNumber} â€¢ {siteSettings.school}
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            OUR TEAM <span className="text-[#E91E79]">PORTFOLIO</span>
-          </h1>
-          <p className="mt-2 text-base sm:text-lg text-[#168CFF] font-tech tracking-wider font-semibold">
-            The People Behind the Robots.
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            Welcome to the official Team Portfolio of TEAM 11 CM SHRI. We are 10 student engineers and innovators from {siteSettings.school}, driven by curiosity, rigorous teamwork, and technical passion in the National Robotics League.
-          </p>
-
-          {/* PDF Portfolio Buttons */}
+        <PageHeroBanner
+          badge="PORTFOLIO 01"
+          telemetryTag={`TEAM NO. ${siteSettings.teamNumber} • ${siteSettings.school}`}
+          titlePrefix="OUR TEAM"
+          titleHighlight="PORTFOLIO"
+          subtitle="The People Behind the Robots."
+          description={`Welcome to the official Team Portfolio of TEAM 11 CM SHRI. We are 10 student engineers and innovators from ${siteSettings.school}, driven by curiosity, rigorous teamwork, and technical passion in the National Robotics League.`}
+          accent="magenta"
+          metrics={[
+            { label: "Active Engineers", value: 10, accent: "magenta" },
+            { label: "2026 NRL Awards", value: 2, suffix: "×", accent: "blue" },
+            { label: "Official Team ID", value: 297, prefix: "#", accent: "violet" },
+            { label: "Students Reached", value: 530, suffix: "+", accent: "emerald" },
+          ]}
+        >
           {siteImages.documents.teamPortfolioPdf ? (
-            <div className="flex flex-wrap gap-3 mt-6">
+            <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => setPdfOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#E91E79] hover:bg-[#D8156B] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors shadow focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
+                className="btn-specular inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E91E79] hover:bg-[#D8156B] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors shadow focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
               >
                 <Eye className="w-4 h-4" />
                 View Team Portfolio PDF
@@ -133,25 +130,27 @@ export default function TeamPortfolioPage() {
               <a
                 href={siteImages.documents.teamPortfolioPdf}
                 download
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#101827] hover:bg-[#152238] border border-[#273449] hover:border-[#168CFF] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors focus:outline-none focus:ring-2 focus:ring-[#168CFF]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#101827] hover:bg-[#152238] border border-[#273449] hover:border-[#168CFF] text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors focus:outline-none focus:ring-2 focus:ring-[#168CFF]"
               >
                 <Download className="w-4 h-4 text-[#168CFF]" />
                 Download PDF
               </a>
             </div>
           ) : (
-            <p className="mt-5 text-xs text-[#7E8B9F] font-mono bg-[#101827] border border-[#273449] rounded px-4 py-2 inline-block">
-              Team Portfolio PDF not uploaded yet â€” set <code className="text-[#168CFF]">siteImages.documents.teamPortfolioPdf</code> in <code className="text-[#168CFF]">src/data/siteImages.ts</code>
+            <p className="text-xs text-[#7E8B9F] font-mono bg-[#101827] border border-[#273449] rounded px-4 py-2 inline-block">
+              Team Portfolio PDF not uploaded yet — set <code className="text-[#168CFF]">siteImages.documents.teamPortfolioPdf</code> in <code className="text-[#168CFF]">src/data/siteImages.ts</code>
             </p>
           )}
-        </div>
+        </PageHeroBanner>
 
         {/* INTERACTIVE SQUAD CONSTELLATION */}
-        <TeamOrbitIllustration />
+        <ScrollReveal animation="fade-up" duration={520}>
+          <TeamOrbitIllustration />
+        </ScrollReveal>
 
         {/* SECTION 1: ABOUT OUR TEAM & INTRODUCTION */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
+          <ScrollReveal animation="fade-right" duration={520} className="lg:col-span-7 space-y-5">
             <SectionHeader
               title="About Our Team"
               subtitle="Cultivating hands-on STEM skills and collaborative problem-solving."
@@ -162,30 +161,36 @@ export default function TeamPortfolioPage() {
                 TEAM 11 CM SHRI was founded at {siteSettings.school} to challenge ourselves in competitive robotics. Our philosophy centers on genuine peer learning, practical engineering design, and iterative testing.
               </p>
               <p>
-                Every member contributes to our collective successâ€”from mechanical structural assembly and high-current electrical wiring to deterministic autonomous programming and environmental innovation. In the 2026 season, our hard work culminated in double championship honors at NRL 2026 HYPERDRIVE.
+                Every member contributes to our collective success—from mechanical structural assembly and high-current electrical wiring to deterministic autonomous programming and environmental innovation. In the 2026 season, our hard work culminated in double championship honors at NRL 2026 HYPERDRIVE.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
-              <div className="bg-[#101827] p-4 rounded border border-[#273449]">
-                <div className="text-2xl font-black font-heading text-white">10</div>
+              <div className="bg-[#101827] p-4 rounded-xl border border-[#273449]">
+                <div className="text-2xl font-black font-heading text-white">
+                  <AnimatedCounter value={10} />
+                </div>
                 <div className="text-xs text-[#7E8B9F] mt-1 font-tech uppercase">Active Members</div>
               </div>
-              <div className="bg-[#101827] p-4 rounded border border-[#273449]">
-                <div className="text-2xl font-black font-heading text-[#E91E79]">2</div>
+              <div className="bg-[#101827] p-4 rounded-xl border border-[#273449]">
+                <div className="text-2xl font-black font-heading text-[#E91E79]">
+                  <AnimatedCounter value={2} suffix="×" />
+                </div>
                 <div className="text-xs text-[#7E8B9F] mt-1 font-tech uppercase">2026 Awards Won</div>
               </div>
-              <div className="bg-[#101827] p-4 rounded border border-[#273449]">
-                <div className="text-2xl font-black font-heading text-[#168CFF]">297</div>
+              <div className="bg-[#101827] p-4 rounded-xl border border-[#273449]">
+                <div className="text-2xl font-black font-heading text-[#168CFF]">
+                  <AnimatedCounter value={297} prefix="#" />
+                </div>
                 <div className="text-xs text-[#7E8B9F] mt-1 font-tech uppercase">Official Team ID</div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-5">
+          <ScrollReveal animation="fade-left" delay={100} duration={540} className="lg:col-span-5">
             {/* Change photo: siteImages.team.groupWithRobot in src/data/siteImages.ts */}
             <div
-              className="relative w-full h-80 sm:h-96 rounded-lg overflow-hidden border border-[#273449] group cursor-pointer"
+              className="relative w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-[#273449] group cursor-pointer"
               onClick={() => openLightbox(1)}
             >
               <Image
@@ -197,12 +202,17 @@ export default function TeamPortfolioPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-3 left-3 right-3 text-xs text-white bg-[#080D19]/80 backdrop-blur-sm p-2 rounded border border-[#273449] flex items-center justify-between">
-                <span>Team 11 CM SHRI & Mentors</span>
+                <span>Team 11 CM SHRI &amp; Mentors</span>
                 <span className="text-[10px] text-[#E91E79] font-tech font-bold uppercase">Click to Enlarge</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
+
+        {/* INTERACTIVE SUBTEAM SYNERGY EXPLORER */}
+        <ScrollReveal animation="fade-up" duration={520}>
+          <SubteamSynergyExplorer />
+        </ScrollReveal>
 
         {/* SECTION 2: OFFICIAL MEMBERS (ALL 10) */}
         <section id="members" className="scroll-mt-24 space-y-8">
@@ -297,63 +307,70 @@ export default function TeamPortfolioPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {awards.map((award) => (
-              <GlowingEdgeCard
+            {awards.map((award, idx) => (
+              <ScrollReveal
                 key={award.id}
-                className="rounded-lg h-full"
-                innerClassName="p-6 justify-between space-y-4"
+                animation="flip-up"
+                delay={idx * 90}
+                duration={520}
+                className="h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-tech font-bold uppercase tracking-wider text-[#168CFF] bg-[#168CFF]/10 px-2.5 py-1 rounded border border-[#168CFF]/30">
-                      {award.category}
-                    </span>
-                    <span className="text-xs font-mono text-white font-bold">
-                      {award.year}
-                    </span>
+                <GlowingEdgeCard
+                  className="rounded-lg h-full"
+                  innerClassName="p-6 justify-between space-y-4"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-tech font-bold uppercase tracking-wider text-[#168CFF] bg-[#168CFF]/10 px-2.5 py-1 rounded border border-[#168CFF]/30">
+                        {award.category}
+                      </span>
+                      <span className="text-xs font-mono text-white font-bold">
+                        {award.year}
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading font-black text-xl text-white uppercase tracking-tight mb-2">
+                      {award.title}
+                    </h3>
+                    <p className="text-xs text-[#7E8B9F] mb-3">
+                      {award.competition} • {award.location}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#B8C1D1] leading-relaxed mb-4">
+                      {award.description}
+                    </p>
+
+                    {award.highlights && (
+                      <ul className="space-y-1.5 text-xs text-[#B8C1D1] border-t border-[#273449] pt-3">
+                        {award.highlights.map((h, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-[#E91E79] font-bold">•</span>
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
-                  <h3 className="font-heading font-black text-xl text-white uppercase tracking-tight mb-2">
-                    {award.title}
-                  </h3>
-                  <p className="text-xs text-[#7E8B9F] mb-3">
-                    {award.competition} â€¢ {award.location}
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#B8C1D1] leading-relaxed mb-4">
-                    {award.description}
-                  </p>
-
-                  {award.highlights && (
-                    <ul className="space-y-1.5 text-xs text-[#B8C1D1] border-t border-[#273449] pt-3">
-                      {award.highlights.map((h, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-[#E91E79] font-bold">â€¢</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {award.awardPhoto && (
+                    <div
+                      className="relative w-full h-48 rounded overflow-hidden border border-[#273449] cursor-pointer group"
+                      onClick={() => openLightbox(award.id.includes("autonomous") ? 5 : 6)}
+                    >
+                      <Image
+                        src={award.awardPhoto}
+                        alt={`${award.title} Award Trophy`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 500px"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#101827] via-transparent to-transparent opacity-50" />
+                      <span className="absolute bottom-2 left-2 text-[10px] bg-[#080D19]/80 px-2 py-0.5 rounded text-white font-tech">
+                        Real Trophy Photo • Click to Expand
+                      </span>
+                    </div>
                   )}
-                </div>
-
-                {award.awardPhoto && (
-                  <div
-                    className="relative w-full h-48 rounded overflow-hidden border border-[#273449] cursor-pointer group"
-                    onClick={() => openLightbox(award.id.includes("autonomous") ? 5 : 6)}
-                  >
-                    <Image
-                      src={award.awardPhoto}
-                      alt={`${award.title} Award Trophy`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 500px"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101827] via-transparent to-transparent opacity-50" />
-                    <span className="absolute bottom-2 left-2 text-[10px] bg-[#080D19]/80 px-2 py-0.5 rounded text-white font-tech">
-                      Real Trophy Photo â€¢ Click to Expand
-                    </span>
-                  </div>
-                )}
-              </GlowingEdgeCard>
+                </GlowingEdgeCard>
+              </ScrollReveal>
             ))}
           </div>
         </section>
@@ -374,35 +391,42 @@ export default function TeamPortfolioPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {teamPhotos.map((photo, index) => (
-              <div
+              <ScrollReveal
                 key={index}
-                className="group relative bg-[#101827] border border-[#273449] hover:border-[#E91E79] rounded-lg overflow-hidden cursor-pointer transition-all duration-200 shadow flex flex-col"
-                onClick={() => openLightbox(index)}
+                animation="zoom-in"
+                delay={(index % 3) * 70}
+                duration={480}
+                className="h-full"
               >
-                <div className="relative w-full h-56 bg-[#080D19]">
-                  <Image
-                    src={photo.url}
-                    alt={photo.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 className="font-heading font-bold text-sm text-white mb-1">
-                      {photo.title}
-                    </h4>
-                    <p className="text-xs text-[#B8C1D1] line-clamp-2">
-                      {photo.caption}
-                    </p>
+                <div
+                  className="group relative bg-[#101827] border border-[#273449] hover:border-[#E91E79] rounded-xl overflow-hidden cursor-pointer transition-all duration-200 shadow flex flex-col h-full"
+                  onClick={() => openLightbox(index)}
+                >
+                  <div className="relative w-full h-56 bg-[#080D19]">
+                    <Image
+                      src={photo.url}
+                      alt={photo.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className="mt-3 text-[11px] font-tech text-[#E91E79] font-bold uppercase flex items-center justify-between">
-                    <span>View Photo</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-heading font-bold text-sm text-white mb-1">
+                        {photo.title}
+                      </h4>
+                      <p className="text-xs text-[#B8C1D1] line-clamp-2">
+                        {photo.caption}
+                      </p>
+                    </div>
+                    <div className="mt-3 text-[11px] font-tech text-[#E91E79] font-bold uppercase flex items-center justify-between">
+                      <span>View Photo</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </section>
@@ -425,7 +449,7 @@ export default function TeamPortfolioPage() {
           isOpen={pdfOpen}
           onClose={() => setPdfOpen(false)}
           pdfUrl={siteImages.documents.teamPortfolioPdf}
-          title="Team Portfolio â€” TEAM 11 CM SHRI"
+          title="Team Portfolio — TEAM 11 CM SHRI"
           downloadFilename="TEAM-11-TEAM-PORTFOLIO.pdf"
         />
       )}

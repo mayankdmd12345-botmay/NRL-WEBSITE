@@ -1,15 +1,16 @@
 ﻿"use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { Filter, Image as ImageIcon, Eye, Play, Film, SlidersHorizontal } from "lucide-react";
+import { Eye, Play, Film, SlidersHorizontal, Search, LayoutGrid, Rows3, PlayCircle, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { useData } from "@/context/DataContext";
-import SectionHeader from "@/components/common/SectionHeader";
 import Lightbox from "@/components/common/Lightbox";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import HeroCircularGallery from "@/components/common/HeroCircularGallery";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
-import { GalleryItem } from "@/types";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
+import AnimatedCounter from "@/components/common/AnimatedCounter";
 
 const categories = [
   "All",
@@ -26,13 +27,28 @@ const categories = [
 export default function GalleryPage() {
   const { gallery } = useData();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [layoutMode, setLayoutMode] = useState<"grid" | "compact">("grid");
   const [photoGrade, setPhotoGrade] = useState<"vivid" | "natural" | "blueprint">("vivid");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const filteredItems = selectedCategory === "All"
-    ? gallery
-    : gallery.filter((item) => item.category === selectedCategory);
+  const totalPhotos = useMemo(() => gallery.filter((g) => !g.isVideo).length, [gallery]);
+  const totalVideos = useMemo(() => gallery.filter((g) => g.isVideo).length, [gallery]);
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return gallery.filter((item) => {
+      const catOk = selectedCategory === "All" || item.category === selectedCategory;
+      if (!catOk) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.caption.toLowerCase().includes(q)
+      );
+    });
+  }, [gallery, selectedCategory, searchQuery]);
 
   const photoGradeClass =
     photoGrade === "vivid"
@@ -51,7 +67,7 @@ export default function GalleryPage() {
     videoUrl: item.videoUrl,
     isVideo: item.isVideo,
     title: item.title,
-    caption: `${item.caption} â€¢ [Category: ${item.category}]`,
+    caption: `${item.caption} • [Category: ${item.category}]`,
   }));
 
   return (
@@ -59,87 +75,157 @@ export default function GalleryPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#E91E79]/15 text-[#E91E79] border border-[#E91E79]/30">
-              MEDIA REPOSITORY
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              TEAM 11 CM SHRI â€¢ NRL 2026
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            PHOTO & VIDEO <span className="text-[#E91E79]">GALLERY</span>
-          </h1>
-          <p className="mt-2 text-base text-[#168CFF] font-tech tracking-wider font-semibold">
-            Visual Archive: Competition Moments, Robot Hardware, and Team Memories.
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            Browse our collection of authentic competition photographs, award presentations, robot assembly snapshots, and team spirit from the National Robotics League 2026 season.
-          </p>
-
-          {/* FILTER PILLS & PHOTO ENHANCEMENT CONTROLS */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mt-8 pt-4 border-t border-[#273449]/70">
-            <div className="flex flex-wrap items-center gap-2">
-              {categories.map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider transition-colors border ${
-                      isSelected
-                        ? "bg-[#E91E79] text-white border-[#E91E79]"
-                        : "spatial-pill text-[#B8C1D1] hover:border-white hover:text-white"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
+        <PageHeroBanner
+          badge="MEDIA REPOSITORY"
+          telemetryTag="TEAM 11 CM SHRI • NRL 2026"
+          titlePrefix="PHOTO & VIDEO"
+          titleHighlight="GALLERY"
+          subtitle="Visual Archive: Competition Moments, Robot Hardware, and Team Memories."
+          description="Browse our collection of authentic competition photographs, award presentations, robot assembly snapshots, and team spirit from the National Robotics League 2026 season."
+          accent="magenta"
+          metrics={[
+            { label: "Total Media", value: gallery.length, accent: "magenta" },
+            { label: "High-Res Photos", value: totalPhotos, accent: "blue" },
+            { label: "Arena Videos", value: totalVideos, accent: "violet" },
+            { label: "Categories", value: categories.length - 1, accent: "emerald" },
+          ]}
+        >
+          {/* SEARCH, VIEW MODE & SLIDESHOW CONTROLS */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2">
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 text-[#7E8B9F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search photos, videos, trophies, robot..."
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#080D19]/85 border border-[#273449] focus:border-[#168CFF] text-xs text-white placeholder:text-[#7E8B9F] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7E8B9F] hover:text-white"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono text-[#7E8B9F] flex items-center gap-1.5 mr-1">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#168CFF]" />
-                PHOTO GRADE:
-              </span>
-              {[
-                { id: "vivid", label: "Vivid HDR" },
-                { id: "natural", label: "Natural" },
-                { id: "blueprint", label: "Cool Tech" },
-              ].map((g) => (
+              <div className="inline-flex p-1 rounded-xl bg-[#080D19]/85 border border-[#273449]">
                 <button
-                  key={g.id}
                   type="button"
-                  onClick={() => setPhotoGrade(g.id as "vivid" | "natural" | "blueprint")}
-                  className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors ${
-                    photoGrade === g.id
-                      ? "bg-[#168CFF] text-white border-[#168CFF]"
-                      : "bg-[#080D19]/75 text-[#B8C1D1] border-[#273449] hover:border-white/40"
+                  onClick={() => setLayoutMode("grid")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono transition-colors ${
+                    layoutMode === "grid" ? "bg-[#168CFF] text-white" : "text-[#B8C1D1] hover:text-white"
                   }`}
                 >
-                  {g.label}
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  Grid
                 </button>
-              ))}
-              <span className="text-[11px] font-mono text-[#7E8B9F] ml-2">
-                ({filteredItems.length} items)
-              </span>
+                <button
+                  type="button"
+                  onClick={() => setLayoutMode("compact")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono transition-colors ${
+                    layoutMode === "compact" ? "bg-[#168CFF] text-white" : "text-[#B8C1D1] hover:text-white"
+                  }`}
+                >
+                  <Rows3 className="w-3.5 h-3.5" />
+                  Dense
+                </button>
+              </div>
+
+              {filteredItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => openLightbox(0)}
+                  className="btn-specular inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#E91E79] to-[#168CFF] text-white text-xs font-heading font-bold uppercase tracking-wider shadow"
+                >
+                  <PlayCircle className="w-4 h-4" />
+                  <span>Open Lightbox</span>
+                </button>
+              )}
             </div>
+          </div>
+        </PageHeroBanner>
+
+        {/* FILTER PILLS & PHOTO ENHANCEMENT CONTROLS */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#273449]/70 pb-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider transition-colors border ${
+                    isSelected
+                      ? "text-white border-transparent"
+                      : "spatial-pill text-[#B8C1D1] hover:border-white hover:text-white"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="gallery-cat-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#E91E79]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono text-[#7E8B9F] flex items-center gap-1.5 mr-1">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#168CFF]" />
+              PHOTO GRADE:
+            </span>
+            {[
+              { id: "vivid", label: "Vivid HDR" },
+              { id: "natural", label: "Natural" },
+              { id: "blueprint", label: "Cool Tech" },
+            ].map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setPhotoGrade(g.id as "vivid" | "natural" | "blueprint")}
+                className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors ${
+                  photoGrade === g.id
+                    ? "bg-[#168CFF] text-white border-[#168CFF]"
+                    : "bg-[#080D19]/75 text-[#B8C1D1] border-[#273449] hover:border-white/40"
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+            <span className="text-[11px] font-mono text-[#7E8B9F] ml-2">
+              (<AnimatedCounter value={filteredItems.length} /> items)
+            </span>
           </div>
         </div>
 
         {/* INTERACTIVE 3D CIRCULAR GALLERY SHOWCASE */}
-        <HeroCircularGallery />
+        <ScrollReveal animation="fade-up" duration={520}>
+          <HeroCircularGallery />
+        </ScrollReveal>
 
         {/* GALLERY GRID */}
         {filteredItems.length === 0 ? (
           <div className="bg-[#101827] border border-[#273449] rounded-lg p-12 text-center text-xs text-[#7E8B9F]">
-            No media items found in category &ldquo;{selectedCategory}&rdquo;. Select &ldquo;All&rdquo; or another category above.
+            No media items matched &ldquo;{searchQuery || selectedCategory}&rdquo;. Clear search or choose &ldquo;All&rdquo; above.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div
+            className={
+              layoutMode === "compact"
+                ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+                : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+            }
+          >
             {filteredItems.map((item, index) => (
               <ScrollReveal
                 key={item.id}

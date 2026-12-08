@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
 
@@ -170,6 +171,7 @@ function IsometricPedestalSVG({ active }: { active: boolean }) {
 export default function RobotPillarsShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (isPaused) return;
@@ -192,24 +194,35 @@ export default function RobotPillarsShowcase() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             {/* Top / Left Info Card matching the uploaded reference */}
             <div className="lg:col-span-5 space-y-5">
-              <GlowingEdgeCard className="rounded-2xl" innerClassName="p-6 sm:p-7 space-y-4">
+              <GlowingEdgeCard className="rounded-2xl overflow-hidden" innerClassName="p-6 sm:p-7 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono uppercase tracking-widest text-[#FF007A] font-bold">
                     {active.tag}
                   </span>
-                  <span className="text-[10px] font-mono text-[#7E8B9F]">
+                  <span className="text-[10px] font-mono text-[#7E8B9F] tabular-nums">
                     0{activeIndex + 1} / 0{PILLARS.length}
                   </span>
                 </div>
 
-                <h2 className="font-display font-bold fluid-section-title tracking-tight">
-                  <span className="type-kinetic-gradient">{active.title}</span>
-                  <sup className="text-xs text-[#FF007A] ml-1.5 font-mono">297</sup>
-                </h2>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={active.id}
+                    initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    className="space-y-3"
+                  >
+                    <h2 className="font-display font-bold fluid-section-title tracking-tight">
+                      <span className="type-kinetic-gradient">{active.title}</span>
+                      <sup className="text-xs text-[#FF007A] ml-1.5 font-mono">297</sup>
+                    </h2>
 
-                <p className="text-sm sm:text-base text-[#B8C1D1] leading-relaxed min-h-[72px]">
-                  {active.description}
-                </p>
+                    <p className="text-sm sm:text-base text-[#B8C1D1] leading-relaxed min-h-[72px]">
+                      {active.description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
 
                 <div className="flex items-center justify-between pt-2 border-t border-white/10">
                   <Link
@@ -220,9 +233,22 @@ export default function RobotPillarsShowcase() {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <span className="text-[10px] font-mono text-[#7E8B9F]">
-                    Click any pillar to inspect
+                    {isPaused ? "Paused on hover" : "Click any pillar to inspect"}
                   </span>
                 </div>
+
+                {/* Live Cycle Progress Bar */}
+                {!prefersReducedMotion && (
+                  <div className="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+                    <motion.div
+                      key={`${active.id}-${isPaused}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: isPaused ? 0 : 1 }}
+                      transition={{ duration: 3.6, ease: "linear" }}
+                      className="h-full w-full gradient-accent-bar origin-left"
+                    />
+                  </div>
+                )}
               </GlowingEdgeCard>
             </div>
 

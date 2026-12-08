@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Cpu, Wrench, Compass, Waves, Radio, Users } from "lucide-react";
+import { Cpu, Wrench, Compass, Waves, Users } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import SpatialCard from "@/components/common/SpatialCard";
 
 const DIVISIONS = [
@@ -57,6 +58,7 @@ const DIVISIONS = [
 
 export default function TeamOrbitIllustration() {
   const [activeId, setActiveId] = useState<string>("mechanical");
+  const prefersReducedMotion = useReducedMotion();
   const active = DIVISIONS.find((d) => d.id === activeId) || DIVISIONS[0];
   const Icon = active.icon;
 
@@ -175,39 +177,48 @@ export default function TeamOrbitIllustration() {
             ))}
           </div>
 
-          <div className="bg-[#080D19]/80 border border-white/10 rounded-xl p-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center border"
-                style={{
-                  backgroundColor: `${active.color}1A`,
-                  borderColor: `${active.color}55`,
-                  color: active.color,
-                }}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-heading font-black text-lg text-white uppercase">
-                  {active.label}
-                </h3>
-                <p className="text-xs font-mono text-[#168CFF]">{active.lead}</p>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#B8C1D1] leading-relaxed">{active.details}</p>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              {active.tasks.map((t) => (
-                <span
-                  key={t}
-                  className="spatial-pill px-2.5 py-1 rounded text-[11px] font-mono text-white"
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="bg-[#080D19]/80 border border-white/10 rounded-xl p-5 space-y-4"
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center border"
+                  style={{
+                    backgroundColor: `${active.color}1A`,
+                    borderColor: `${active.color}55`,
+                    color: active.color,
+                  }}
                 >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-black text-lg text-white uppercase">
+                    {active.label}
+                  </h3>
+                  <p className="text-xs font-mono text-[#168CFF]">{active.lead}</p>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#B8C1D1] leading-relaxed">{active.details}</p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {active.tasks.map((t) => (
+                  <span
+                    key={t}
+                    className="spatial-pill px-2.5 py-1 rounded text-[11px] font-mono text-white"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </SpatialCard>

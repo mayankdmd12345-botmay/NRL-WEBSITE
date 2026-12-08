@@ -10,7 +10,10 @@ import {
   Play,
   Volume2,
   VolumeX,
+  ChevronDown,
+  Box,
 } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useData } from "@/context/DataContext";
 import { siteImages } from "@/data/siteImages";
 import TextDecoder from "@/components/common/TextDecoder";
@@ -22,8 +25,17 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const manualMuteRef = useRef(false);
   const isHeroVisibleRef = useRef(true);
+  const prefersReducedMotion = useReducedMotion();
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -122,8 +134,11 @@ export default function Hero() {
       ref={sectionRef}
       className="cinematic-keep-dark relative w-full bg-transparent overflow-hidden border-b border-[#8B5CF6]/20 min-h-[600px] lg:min-h-[690px] flex items-center"
     >
-      {/* ── FULL-WIDTH ENHANCED BACKGROUND VIDEO ───────────────────────────── */}
-      <div className="absolute inset-0 z-0">
+      {/* ── FULL-WIDTH ENHANCED BACKGROUND VIDEO WITH SCROLL PARALLAX ────────── */}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: bgY, scale: bgScale }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
         <video
           ref={videoRef}
           autoPlay
@@ -138,10 +153,10 @@ export default function Hero() {
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
         {/* Light left-side readability gradient so video stays vivid & clearly visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080D19]/75 via-[#080D19]/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080D19]/80 via-[#080D19]/30 to-transparent" />
         {/* Subtle bottom vignette to blend smoothly with page */}
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080D19] to-transparent opacity-85" />
-      </div>
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#080D19] to-transparent opacity-90" />
+      </motion.div>
 
       {/* ── Decorative accent lines (left edge) ─────────────────────────────── */}
       <div className="hidden lg:block absolute left-0 top-0 bottom-0 w-10 z-20 pointer-events-none opacity-60">
@@ -150,7 +165,10 @@ export default function Hero() {
       </div>
 
       {/* ── HERO CONTENT ────────────────────────────────────────────────────── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:py-16 lg:py-20 w-full">
+      <motion.div
+        style={prefersReducedMotion ? undefined : { opacity: contentOpacity }}
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:py-16 lg:py-20 w-full"
+      >
         <div className="max-w-3xl">
           {/* Top metadata spatial pills */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-5 animate-word-rise" style={{ animationDelay: "40ms" }}>
@@ -161,21 +179,22 @@ export default function Hero() {
             <span className="spatial-pill inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold font-mono uppercase tracking-widest text-[#E91E79]">
               Team No. {siteSettings.teamNumber}
             </span>
-            <span className="text-[11px] sm:text-xs font-mono text-white/90 drop-shadow">
+            <span className="text-[11px] sm:text-xs font-mono text-white/90 drop-shadow inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               HYPERDRIVE SEASON
             </span>
           </div>
 
           {/* Main Kinetic Headline in HKG Wide Fluid Typography */}
-          <h1 className="font-hkg-wide font-black fluid-hero-title tracking-wide text-white uppercase mb-4 drop-shadow-[0_2px_12px_rgba(8,13,25,0.85)]">
-            <AnimatedText text="TEAM 11" staggerMs={45} baseDelayMs={30} />{" "}
-            <span
-              className="animate-word-rise type-kinetic-gradient"
-              style={{ animationDelay: "150ms" }}
-            >
-              CM SHRI
-            </span>
-          </h1>
+          <AnimatedText
+            as="h1"
+            text="TEAM 11"
+            highlightText="CM SHRI"
+            variant="blur"
+            staggerMs={75}
+            baseDelayMs={40}
+            className="font-hkg-wide font-black fluid-hero-title tracking-wide text-white uppercase mb-4 drop-shadow-[0_2px_12px_rgba(8,13,25,0.85)]"
+          />
 
           {/* NRL / Competition Label with TextDecoder */}
           <div
@@ -210,17 +229,24 @@ export default function Hero() {
             {siteSettings.heroText.subheading}
           </p>
 
-          {/* CTA Button */}
+          {/* CTA Buttons */}
           <div
-            className="flex flex-wrap items-center gap-4 mb-8 animate-word-rise"
+            className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8 animate-word-rise"
             style={{ animationDelay: "280ms" }}
           >
             <Link
               href={siteSettings.heroText.primaryButtonLink || "/team-portfolio"}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#E91E79] via-[#A838A8] to-[#168CFF] hover:opacity-95 text-white font-wide font-bold text-xs sm:text-sm tracking-wider uppercase transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
+              className="btn-specular inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#E91E79] via-[#A838A8] to-[#168CFF] hover:opacity-95 text-white font-wide font-bold text-xs sm:text-sm tracking-wider uppercase transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#E91E79] shadow-lg"
             >
               <span>{siteSettings.heroText.primaryButtonText || "EXPLORE OUR JOURNEY"}</span>
               <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/our-robot"
+              className="spatial-pill inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-white hover:border-[#168CFF] font-wide font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <Box className="w-4 h-4 text-[#168CFF]" />
+              <span>3D Robot Suite</span>
             </Link>
           </div>
 
@@ -240,6 +266,14 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      </motion.div>
+
+      {/* ── Bottom-left Scroll Cue ──────────────────────────────────────────── */}
+      <div className="hidden md:flex absolute bottom-5 left-6 z-20 items-center gap-2 text-[11px] font-mono text-white/75 pointer-events-none">
+        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-white/25 bg-[#080D19]/60 animate-bounce">
+          <ChevronDown className="w-3.5 h-3.5 text-[#168CFF]" />
+        </span>
+        <span className="uppercase tracking-[0.2em]">Scroll to explore</span>
       </div>
 
       {/* ── Bottom-right Video Audio & Playback Controls ────────────────────── */}

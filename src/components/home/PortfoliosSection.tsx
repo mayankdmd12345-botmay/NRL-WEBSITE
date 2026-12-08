@@ -36,7 +36,7 @@ export default function PortfoliosSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           
           {/* PANEL 1: TEAM PORTFOLIO */}
-          <ScrollReveal animation="fade-right" delay={60} duration={260}>
+          <ScrollReveal animation="flip-up" delay={60} duration={540}>
             <GlowingEdgeCard className="rounded-xl h-full" innerClassName="justify-between">
             {/* Top Accent Strip */}
             <div className="h-1.5 w-full bg-gradient-to-r from-[#E91E79] via-[#8B5CF6] to-[#168CFF]" />
@@ -99,7 +99,7 @@ export default function PortfoliosSection() {
               {/* Action Button */}
               <Link
                 href="/team-portfolio"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-[#E91E79] hover:bg-[#D8156B] text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase transition-smooth shadow focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
+                className="btn-specular w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-[#E91E79] hover:bg-[#D8156B] text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase transition-smooth shadow focus:outline-none focus:ring-2 focus:ring-[#E91E79]"
               >
                 <span>EXPLORE TEAM PORTFOLIO</span>
                 <ArrowRight className="w-4 h-4" />
@@ -109,7 +109,7 @@ export default function PortfoliosSection() {
           </ScrollReveal>
 
           {/* PANEL 2: ENGINEERING PORTFOLIO */}
-          <ScrollReveal animation="fade-left" delay={100} duration={260}>
+          <ScrollReveal animation="flip-up" delay={150} duration={540}>
             <GlowingEdgeCard className="rounded-xl h-full" innerClassName="justify-between">
             {/* Top Accent Strip */}
             <div className="h-1.5 w-full bg-gradient-to-r from-[#168CFF] via-[#8B5CF6] to-[#E91E79]" />
@@ -172,7 +172,7 @@ export default function PortfoliosSection() {
               {/* Action Button */}
               <Link
                 href="/engineering-portfolio"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-[#168CFF] hover:bg-[#0D7BE6] text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase transition-smooth shadow focus:outline-none focus:ring-2 focus:ring-[#168CFF]"
+                className="btn-specular w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-[#168CFF] hover:bg-[#0D7BE6] text-white font-heading font-bold text-xs sm:text-sm tracking-wider uppercase transition-smooth shadow focus:outline-none focus:ring-2 focus:ring-[#168CFF]"
               >
                 <span>EXPLORE ENGINEERING PORTFOLIO</span>
                 <ArrowRight className="w-4 h-4" />

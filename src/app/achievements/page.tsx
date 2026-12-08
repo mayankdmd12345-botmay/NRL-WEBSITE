@@ -20,6 +20,7 @@ import PDFViewerModal from "@/components/common/PDFViewerModal";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import TrophyShowcaseInteractive from "@/components/achievements/TrophyShowcaseInteractive";
 import GlowingEdgeCard from "@/components/common/GlowingEdgeCard";
+import PageHeroBanner from "@/components/common/PageHeroBanner";
 import { siteImages } from "@/data/siteImages";
 
 export default function AchievementsPage() {
@@ -28,17 +29,17 @@ export default function AchievementsPage() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [pdfOpen, setPdfOpen] = useState(false);
 
-  // Award lightbox photos â€” change via siteImages
+  // Award lightbox photos — change via siteImages
   const awardPhotos = [
     {
       url: siteImages.awards.trophyAutonomous,
       title: "Autonomous Navigation Champions Trophy",
-      caption: "NRL 2026 HYPERDRIVE â€” Autonomous Navigation Champions award trophy.",
+      caption: "NRL 2026 HYPERDRIVE — Autonomous Navigation Champions award trophy.",
     },
     {
       url: siteImages.awards.trophyChangemaker,
       title: "The Changemakers Award Trophy",
-      caption: "NRL 2026 HYPERDRIVE â€” The Changemakers Award trophy for sustainable engineering.",
+      caption: "NRL 2026 HYPERDRIVE — The Changemakers Award trophy for sustainable engineering.",
     },
     {
       url: siteImages.awards.ceremonyStage,
@@ -67,26 +68,21 @@ export default function AchievementsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* HEADER */}
-        <div className="border-b border-[#273449] pb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold font-tech uppercase tracking-widest bg-[#E91E79]/15 text-[#E91E79] border border-[#E91E79]/30">
-              CONFIRMED HONORS
-            </span>
-            <span className="text-xs font-mono text-[#7E8B9F]">
-              NRL 2026 HYPERDRIVE â€¢ TEAM NO. {siteSettings.teamNumber}
-            </span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight">
-            HONORS & <span className="text-[#E91E79]">ACHIEVEMENTS</span>
-          </h1>
-          <p className="mt-2 text-base text-[#168CFF] font-tech tracking-wider font-semibold">
-            Recognizing Technical Rigor, Autonomous Excellence, and Sustainable Innovation.
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-[#B8C1D1] max-w-3xl leading-relaxed">
-            In our 2026 National Robotics League campaign, TEAM 11 CM SHRI earned two major awards celebrating our autonomous control engineering and our scientific wave energy research.
-          </p>
-        </div>
+        <PageHeroBanner
+          badge="CONFIRMED HONORS"
+          telemetryTag={`NRL 2026 HYPERDRIVE • TEAM NO. ${siteSettings.teamNumber}`}
+          titlePrefix="HONORS &"
+          titleHighlight="ACHIEVEMENTS"
+          subtitle="Recognizing Technical Rigor, Autonomous Excellence, and Sustainable Innovation."
+          description="In our 2026 National Robotics League campaign, TEAM 11 CM SHRI earned two major awards celebrating our autonomous control engineering and our scientific wave energy research."
+          accent="magenta"
+          metrics={[
+            { label: "Confirmed Trophies", value: 2, suffix: "×", accent: "magenta" },
+            { label: "Waypoint Accuracy", value: 98, suffix: "%", accent: "blue" },
+            { label: "Changemaker Scale", value: 97, suffix: "%", accent: "violet" },
+            { label: "Competition Season", value: 2026, accent: "emerald" },
+          ]}
+        />
 
         {/* WINNING GROUP CELEBRATION PHOTO BANNER */}
         <ScrollReveal animation="fade-up" duration={600}>
@@ -119,7 +115,9 @@ export default function AchievementsPage() {
         </ScrollReveal>
 
         {/* INTERACTIVE TROPHY SCHEMATIC & JUDGING RUBRIC */}
-        <TrophyShowcaseInteractive />
+        <ScrollReveal animation="fade-up" duration={520}>
+          <TrophyShowcaseInteractive />
+        </ScrollReveal>
 
         {/* REAL TROPHY PHOTOS (side by side) */}
         <ScrollReveal animation="fade-up" delay={100} duration={600}>
@@ -136,7 +134,7 @@ export default function AchievementsPage() {
               >
                 <Image
                   src={siteImages.awards.trophyAutonomous}
-                  alt="Autonomous Navigation Champions Trophy â€” NRL 2026 HYPERDRIVE"
+                  alt="Autonomous Navigation Champions Trophy — NRL 2026 HYPERDRIVE"
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
@@ -155,7 +153,7 @@ export default function AchievementsPage() {
               >
                 <Image
                   src={siteImages.awards.trophyChangemaker}
-                  alt="The Changemakers Award Trophy â€” NRL 2026 HYPERDRIVE"
+                  alt="The Changemakers Award Trophy — NRL 2026 HYPERDRIVE"
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
@@ -181,35 +179,37 @@ export default function AchievementsPage() {
           />
 
           {/* Team Members With 2026 Trophies Feature Banner */}
-          <div
-            className="spatial-panel rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center cursor-pointer group"
-            onClick={() => openLightbox(3)}
-          >
-            <div className="lg:col-span-7 relative h-64 sm:h-80 w-full overflow-hidden bg-[#080D19]">
-              <Image
-                src={siteImages.team.groupWithRobot}
-                alt="TEAM 11 CM SHRI Members Holding 2026 Trophies and HyperDrive-V1"
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0E1626]/70 hidden lg:block" />
+          <ScrollReveal animation="zoom-in" duration={520}>
+            <div
+              className="spatial-panel rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center cursor-pointer group"
+              onClick={() => openLightbox(3)}
+            >
+              <div className="lg:col-span-7 relative h-64 sm:h-80 w-full overflow-hidden bg-[#080D19]">
+                <Image
+                  src={siteImages.team.groupWithRobot}
+                  alt="TEAM 11 CM SHRI Members Holding 2026 Trophies and HyperDrive-V1"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0E1626]/70 hidden lg:block" />
+              </div>
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-3">
+                <span className="spatial-pill inline-block px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest text-[#E91E79]">
+                  SQUAD 297 // CONFIRMED 2026
+                </span>
+                <h3 className="font-heading font-black text-xl sm:text-2xl text-white uppercase tracking-tight">
+                  Team Members With Both 2026 Trophies
+                </h3>
+                <p className="text-xs sm:text-sm text-[#B8C1D1] leading-relaxed">
+                  All 10 student engineers and mentors of TEAM 11 CM SHRI proudly holding our Autonomous Navigation Champions and Changemakers Award trophies alongside HyperDrive-V1.
+                </p>
+                <span className="inline-block text-xs font-mono text-[#168CFF] group-hover:underline">
+                  Click to view full-resolution team photo →
+                </span>
+              </div>
             </div>
-            <div className="lg:col-span-5 p-6 sm:p-8 space-y-3">
-              <span className="spatial-pill inline-block px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest text-[#E91E79]">
-                SQUAD 297 // CONFIRMED 2026
-              </span>
-              <h3 className="font-heading font-black text-xl sm:text-2xl text-white uppercase tracking-tight">
-                Team Members With Both 2026 Trophies
-              </h3>
-              <p className="text-xs sm:text-sm text-[#B8C1D1] leading-relaxed">
-                All 10 student engineers and mentors of TEAM 11 CM SHRI proudly holding our Autonomous Navigation Champions and Changemakers Award trophies alongside HyperDrive-V1.
-              </p>
-              <span className="inline-block text-xs font-mono text-[#168CFF] group-hover:underline">
-                Click to view full-resolution team photo â†’
-              </span>
-            </div>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {awards.map((award, index) => {
@@ -251,7 +251,7 @@ export default function AchievementsPage() {
                           <MapPin className="w-3.5 h-3.5 text-[#E91E79]" />
                           {award.location}
                         </span>
-                        <span>â€¢</span>
+                        <span>•</span>
                         <span className="flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           {award.date}
@@ -296,19 +296,19 @@ export default function AchievementsPage() {
                       >
                         <Image
                           src={award.awardPhoto}
-                          alt={`${award.title} â€” Real Trophy Photo`}
+                          alt={`${award.title} — Real Trophy Photo`}
                           fill
                           sizes="500px"
                           className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#080D19] via-transparent to-transparent opacity-50" />
                         <span className="absolute bottom-2 left-2 text-[10px] font-tech text-white bg-[#080D19]/80 px-2 py-0.5 rounded border border-[#273449]">
-                          Real Trophy Photo â€¢ Click to Expand
+                          Real Trophy Photo • Click to Expand
                         </span>
                       </div>
                     ) : (
                       <div className="h-28 rounded border border-dashed border-[#273449] flex items-center justify-center text-xs text-[#7E8B9F] bg-[#080D19]">
-                        Trophy photo placeholder â€” replace via siteImages.awards in src/data/siteImages.ts
+                        Trophy photo placeholder — replace via siteImages.awards in src/data/siteImages.ts
                       </div>
                     )}
 
@@ -387,7 +387,7 @@ export default function AchievementsPage() {
           isOpen={pdfOpen}
           onClose={() => setPdfOpen(false)}
           pdfUrl={siteImages.documents.changemakerPdf}
-          title="Changemaker Portfolio â€” TEAM 11 CM SHRI"
+          title="Changemaker Portfolio — TEAM 11 CM SHRI"
           downloadFilename="TEAM-11-CHANGEMAKER-PORTFOLIO.pdf"
         />
       )}
