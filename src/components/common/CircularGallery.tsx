@@ -198,6 +198,7 @@ class Media {
   isAfter: boolean = false;
   texture!: Texture;
   hasRequestedImage: boolean = false;
+  retryCount: number = 0;
 
   constructor({
     geometry,
@@ -306,7 +307,7 @@ class Media {
     this.hasRequestedImage = true;
     const img = new window.Image();
     img.crossOrigin = "anonymous";
-    img.src = this.image;
+    img.src = encodeURI(this.image);
     img.onload = () => {
       const nw = img.naturalWidth || 1;
       const nh = img.naturalHeight || 1;
@@ -326,6 +327,15 @@ class Media {
       }
       this.texture.image = img;
       this.program.uniforms.uImageSizes.value = [nw, nh];
+    };
+    img.onerror = () => {
+      if (this.retryCount < 2) {
+        this.retryCount += 1;
+        window.setTimeout(() => {
+          this.hasRequestedImage = false;
+          this.loadImageIfNeeded();
+        }, 800 * this.retryCount);
+      }
     };
   }
 
@@ -351,7 +361,7 @@ class Media {
   update(scroll: { current: number; last: number }, direction: "right" | "left") {
     this.plane.position.x = this.x - scroll.current - this.extra;
     const x = this.plane.position.x;
-    if (Math.abs(x) < this.viewport.width * 2.2) {
+    if (Math.abs(x) < this.viewport.width * 3.5) {
       this.loadImageIfNeeded();
     }
     const H = this.viewport.width / 2;
